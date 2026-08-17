@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso Exclusivo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0c0f1a 0%, #1a1f2e 100%);
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e0e6f0;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%; height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 150, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 150, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .box {
+      position: relative;
+      background: rgba(15, 22, 35, 0.8);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(0, 180, 255, 0.2);
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0, 150, 255, 0.15);
+    }
+
+    .icon { font-size: 50px; margin-bottom: 20px; }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #00d4ff;
+      margin-bottom: 10px;
+    }
+
+    .sub { color: #8a94a8; font-size: 0.95rem; margin-bottom: 25px; }
+
+    .status {
+      background: rgba(0, 180, 255, 0.08);
+      border: 1px solid rgba(0, 180, 255, 0.3);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .status-title { font-size: 0.85rem; color: #8a94a8; margin-bottom: 8px; }
+    .status-number { font-size: 2rem; font-weight: 800; color: #ff4d6d; }
+
+    .bar {
+      width: 100%; height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px; margin-top: 10px; overflow: hidden;
+    }
+    .bar-fill {
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, #ff4d6d, #ff8a00);
+    }
+
+    .alert {
+      background: rgba(255, 193, 7, 0.1);
+      border: 1px solid rgba(255, 193, 7, 0.4);
+      color: #ffc107;
+      padding: 12px; border-radius: 10px;
+      font-size: 0.9rem; margin-bottom: 15px;
+    }
+
+    .extra-msg {
+      background: rgba(0, 180, 255, 0.08);
+      border: 1px solid rgba(0, 180, 255, 0.3);
+      color: #8a94a8;
+      padding: 12px; border-radius: 10px;
+      font-size: 0.9rem; margin-bottom: 25px; line-height: 1.4;
+    }
+
+    input {
+      width: 100%;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(0, 180, 255, 0.3);
+      border-radius: 10px;
+      padding: 14px;
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      outline: none;
+      text-align: center;
+      letter-spacing: 3px;
+    }
+    input:focus { border-color: #00d4ff; }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(90deg, #00a8ff, #0077ff);
+      color: white;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      transition: 0.3s;
+      margin-bottom: 10px;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(0, 150, 255, 0.4); }
+
+    .btn-sec {
+      background: transparent;
+      border: 1px solid rgba(0, 180, 255, 0.4);
+      color: #00d4ff;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+    .btn-sec:hover { background: rgba(0, 180, 255, 0.1); }
+
+    .senha-box {
+      display: none;
+      background: rgba(0, 180, 255, 0.1);
+      border: 1px dashed #00d4ff;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #00d4ff;
+      margin-bottom: 12px;
+      letter-spacing: 5px;
+    }
+
+    .code { margin-top: 15px; font-size: 0.75rem; color: #555; }
+    .error { color: #ff4d6d; font-size: 0.9rem; margin-bottom: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="box" id="senhaBox">
+    <div class="icon">🔒</div>
+    <h1>Acesso Restrito</h1>
+    <p class="sub">Digite a chave de acesso para continuar</p>
+
+    <div class="error" id="erroMsg">Senha incorreta. Tente novamente.</div>
+    <input type="password" id="senhaInput" placeholder="Digite a senha" maxlength="3">
+    
+    <button class="btn" onclick="verificarSenha()">LIBERAR ACESSO</button>
+    
+    <div class="senha-box" id="mostrarSenha">583</div>
+    <button class="btn btn-sec" onclick="toggleSenha()">👁️ VER SENHA</button>
+  </div>
+
+  <div class="box" id="lotadoBox" style="display:none;">
+    <div class="icon">🛡️</div>
+    <h1>Servidor Lotado</h1>
+    <p class="sub">No momento não temos vagas para novos acessos</p>
+
+    <div class="status">
+      <div class="status-title">Vagas Ocupadas</div>
+      <div class="status-number">4692 / 4692</div>
+      <div class="bar"><div class="bar-fill"></div></div>
+    </div>
+
+    <div class="alert">
+      ⚠️ Capacidade Máxima Atingida
+    </div>
+
+    <div class="extra-msg">
+      📋 <b>589 pessoas na fila de espera</b><br>
+      Em caso de servidor lotado aperte no botão abaixo
+    </div>
+
+    <a href="https://t.me/liberarvagabot" class="btn" target="_blank">APERTE AQUI SE NÃO TIVER VAGA</a>
+    
+    <div class="code">REF: SRV_CAPACITY_FULL</div>
+  </div>
+
+  <script>
+    let senhaVisivel = false;
+    
+    function verificarSenha() {
+      const senha = document.getElementById('senhaInput').value;
+      const erro = document.getElementById('erroMsg');
+      
+      if(senha === '583') {
+        document.getElementById('senhaBox').style.display = 'none';
+        document.getElementById('lotadoBox').style.display = 'block';
+      } else {
+        erro.style.display = 'block';
+        document.getElementById('senhaInput').value = '';
+        setTimeout(() => erro.style.display = 'none', 2000);
+      }
+    }
+
+    function toggleSenha() {
+      const box = document.getElementById('mostrarSenha');
+      const btn = event.target;
+      senhaVisivel = !senhaVisivel;
+      
+      if(senhaVisivel) {
+        box.style.display = 'block';
+        btn.innerHTML = '🙈 OCULTAR SENHA';
+      } else {
+        box.style.display = 'none';
+        btn.innerHTML = '👁️ VER SENHA';
+      }
+    }
+
+    document.getElementById('senhaInput').addEventListener('keypress', function(e) {
+      if(e.key === 'Enter') verificarSenha();
+    });
+  </script>
+</body>
+</html>
